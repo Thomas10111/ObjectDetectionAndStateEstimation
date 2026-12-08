@@ -16,10 +16,12 @@ docker rm -f "$NAME" 2> /dev/null || true
 
 # --ipc=host: shared memory for Zenoh without Docker's 64 MB /dev/shm limit.
 # --restart unless-stopped: start again after a reboot, until stopped by hand.
+# --device nvidia.com/gpu=all: the NVIDIA runtime mounts the GPU driver (libcuda).
 docker run -dit \
     --name "$NAME" \
     --restart unless-stopped \
     --runtime=nvidia \
+    --device nvidia.com/gpu=all \
     --network=host \
     --ipc=host \
     --privileged \
