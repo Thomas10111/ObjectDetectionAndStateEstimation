@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>yolo_trt</name>
+  <version>0.1.0</version>
+  <description>YOLOv8 object detection on the Jetson GPU with TensorRT; publishes /detections like odse_driving's yolo node.</description>
+  <maintainer email="mrfisch27@gmail.com">fisch</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <depend>rclcpp</depend>
+  <depend>sensor_msgs</depend>
+  <depend>vision_msgs</depend>
+  <depend>libopencv-dev</depend>
+  <!-- CUDA runtime and TensorRT come from NVIDIA's Jetson apt repository (see the Dockerfile) -->
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>
