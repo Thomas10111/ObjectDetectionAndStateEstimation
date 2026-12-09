@@ -34,9 +34,14 @@ RUN apt-get update \
 # libnvinfer-dev is skipped (3.4 GB, mostly a static library): only the headers and
 # the link names are needed. The container gets the GPU driver from the NVIDIA
 # runtime with --device nvidia.com/gpu=all (run_orin.sh).
-COPY jetson-ota-public.asc /etc/apt/trusted.gpg.d/jetson-ota-public.asc
+# NVIDIA's signing key for that repository, downloaded at build time and checked
+# against its SHA-256 (key fingerprint 3C6D1FF3100C8C3ABB0869C0E6543461A9996195).
+ADD https://repo.download.nvidia.com/jetson/jetson-ota-public.asc /tmp/jetson-ota-public.asc
 ARG TRT_VERSION=10.16.2.10-1+cuda13.2
-RUN echo "deb https://repo.download.nvidia.com/jetson/common r39.2 main" > /etc/apt/sources.list.d/nvidia-jetson.list \
+RUN echo "576f852981855e5c6cfb9b625ffb51b984ca451f1181b2e70435b005034fad55  /tmp/jetson-ota-public.asc" | sha256sum -c - \
+    && install -m 644 /tmp/jetson-ota-public.asc /etc/apt/trusted.gpg.d/jetson-ota-public.asc \
+    && rm /tmp/jetson-ota-public.asc \
+    && echo "deb https://repo.download.nvidia.com/jetson/common r39.2 main" > /etc/apt/sources.list.d/nvidia-jetson.list \
     && apt-get update \
     && apt-get install -y --no-install-recommends \
         cuda-cudart-dev-13-2 \
